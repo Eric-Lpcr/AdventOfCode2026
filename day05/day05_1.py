@@ -2,37 +2,37 @@ import re
 from itertools import count
 
 
-def op_append(number, _=None):
+def build_append(number, _=None):
     return lambda x: x * 10 + number
 
 
-def op_mul(_, number):
+def build_mul(_, number):
     return lambda x: x * number
 
 
-def op_div(_, number):
+def build_div(_, number):
     return lambda x: x // number
 
 
-def op_replace(number, with_number):
+def build_replace(number, with_number):
     return lambda x: int(str(x).replace(str(number), str(with_number)))
 
 
-def op_oct(*_):
+def build_oct(*_):
     return lambda x: int(format(x, 'o'))
 
 
-def op_bksp(*_):
+def build_bksp(*_):
     return lambda x: x // 10
 
 
-BUTTONS = {
-    None: op_append,
-    '*': op_mul,
-    '/': op_div,
-    '->': op_replace,
-    'oct': op_oct,
-    'bksp': op_bksp,
+BUTTON_BUILDER = {
+    None: build_append,
+    '*': build_mul,
+    '/': build_div,
+    '->': build_replace,
+    'oct': build_oct,
+    'bksp': build_bksp,
 }
 
 
@@ -42,7 +42,7 @@ def decode_input(input_data):
         match = re.fullmatch(r'\[(\d?)(\* | / | -> | oct | bksp)?(\d?)]', b, re.X)
         if match is not None:
             number1, op, number2 = match.groups()
-            buttons.append(BUTTONS[op](int(number1 or 0), int(number2 or 0)))
+            buttons.append(BUTTON_BUILDER[op](int(number1 or 0), int(number2 or 0)))
     return buttons
 
 
